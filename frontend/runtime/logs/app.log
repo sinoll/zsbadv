@@ -1,0 +1,882 @@
+2026-12-18 07:21:06 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:93
+2026-12-18 07:21:06 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:06 [10.42.170.184][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22778'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578466.053
+    'REQUEST_TIME' => 1797578466
+]
+2026-12-18 07:21:08 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:170
+2026-12-18 07:21:08 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:08 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/about'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22781'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Fabout'
+    'REQUEST_URI' => '/index.php?r=site%2Fabout'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578468.761
+    'REQUEST_TIME' => 1797578468
+]
+2026-12-18 07:21:09 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:158
+2026-12-18 07:21:09 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:09 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/contact'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Fabout'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22781'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Fcontact'
+    'REQUEST_URI' => '/index.php?r=site%2Fcontact'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578469.92
+    'REQUEST_TIME' => 1797578469
+]
+2026-12-18 07:21:10 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:10 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/captcha'
+    'v' => '6b24dee5f11727.10146923'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'image/avif,image/jxl,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Fcontact'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_PRIORITY' => 'u=5, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22780'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Fcaptcha&v=6b24dee5f11727.10146923'
+    'REQUEST_URI' => '/index.php?r=site%2Fcaptcha&v=6b24dee5f11727.10146923'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578470.0263
+    'REQUEST_TIME' => 1797578470
+]
+2026-12-18 07:21:11 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:93
+2026-12-18 07:21:11 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:11 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/index'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Fcontact'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22779'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Findex'
+    'REQUEST_URI' => '/index.php?r=site%2Findex'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578471.1456
+    'REQUEST_TIME' => 1797578471
+]
+2026-12-18 07:21:12 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:170
+2026-12-18 07:21:12 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:12 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/about'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Findex'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22783'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Fabout'
+    'REQUEST_URI' => '/index.php?r=site%2Fabout'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578472.1415
+    'REQUEST_TIME' => 1797578472
+]
+2026-12-18 07:21:12 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:158
+2026-12-18 07:21:12 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:12 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/contact'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Fabout'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22779'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Fcontact'
+    'REQUEST_URI' => '/index.php?r=site%2Fcontact'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578472.7196
+    'REQUEST_TIME' => 1797578472
+]
+2026-12-18 07:21:13 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:12 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/captcha'
+    'v' => '6b24dee8bbf099.06255402'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'image/avif,image/jxl,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Fcontact'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_PRIORITY' => 'u=5, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22783'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Fcaptcha&v=6b24dee8bbf099.06255402'
+    'REQUEST_URI' => '/index.php?r=site%2Fcaptcha&v=6b24dee8bbf099.06255402'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578472.8117
+    'REQUEST_TIME' => 1797578472
+]
+2026-12-18 07:21:13 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:193
+2026-12-18 07:21:13 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:13 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/signup'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Fcontact'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22781'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Fsignup'
+    'REQUEST_URI' => '/index.php?r=site%2Fsignup'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578473.3025
+    'REQUEST_TIME' => 1797578473
+]
+2026-12-18 07:21:13 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:115
+2026-12-18 07:21:13 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:13 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/login'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Fsignup'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22783'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Flogin'
+    'REQUEST_URI' => '/index.php?r=site%2Flogin'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578473.9813
+    'REQUEST_TIME' => 1797578473
+]
+2026-12-18 07:21:15 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:93
+2026-12-18 07:21:15 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 07:21:15 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/index'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Flogin'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22779'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Findex'
+    'REQUEST_URI' => '/index.php?r=site%2Findex'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578475.0721
+    'REQUEST_TIME' => 1797578475
+]
+2026-12-18 15:23:02 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:93
+2026-12-18 15:23:02 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 15:23:02 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/index'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Flogin'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22824'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Findex'
+    'REQUEST_URI' => '/index.php?r=site%2Findex'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578582.8774
+    'REQUEST_TIME' => 1797578582
+]
+2026-12-18 15:23:04 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:93
+2026-12-18 15:23:04 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 15:23:04 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/index'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Flogin'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22826'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Findex'
+    'REQUEST_URI' => '/index.php?r=site%2Findex'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578584.2601
+    'REQUEST_TIME' => 1797578584
+]
+2026-12-18 15:23:07 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+    in /var/www/zsb-adv/frontend/views/layouts/main.php:38
+    in /var/www/zsb-adv/frontend/controllers/SiteController.php:93
+2026-12-18 15:23:07 [10.42.170.184][-][-][warning][yii\debug\Module::checkAccess] Access to debugger is denied due to IP address restriction. The requesting IP address is 10.42.170.184
+2026-12-18 15:23:07 [10.42.170.184][-][-][info][application] $_GET = [
+    'r' => 'site/index'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_csrf-frontend' => '9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"qiQszyzRNYJ529_4a0HMoEGDofLfdVTB\";}'
+    'advanced-frontend' => 'b67a7638c414b9aa1668341eb3d4a28c'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__captcha/site/captcha' => 'mantpu'
+    '__captcha/site/captchacount' => 1
+]
+
+$_SERVER = [
+    'HTTP_HOST' => '10.42.170.5:88'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,zh-TW;q=0.8,zh-HK;q=0.7,en-US;q=0.6,en;q=0.5'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_REFERER' => 'http://10.42.170.5:88/index.php?r=site%2Flogin'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_COOKIE' => '_csrf-frontend=9b7762c5c968d59e2046b9cac1916fb980b8614586c3de6bbcf281be9a1baaefa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22qiQszyzRNYJ529_4a0HMoEGDofLfdVTB%22%3B%7D; advanced-frontend=b67a7638c414b9aa1668341eb3d4a28c'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_PRIORITY' => 'u=0, i'
+    'PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.66 (Ubuntu) Server at 10.42.170.5 Port 88</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.66 (Ubuntu)'
+    'SERVER_NAME' => '10.42.170.5'
+    'SERVER_ADDR' => '10.42.170.5'
+    'SERVER_PORT' => '88'
+    'REMOTE_ADDR' => '10.42.170.184'
+    'DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => '/var/www/zsb-adv/frontend/web'
+    'SERVER_ADMIN' => '[no address given]'
+    'SCRIPT_FILENAME' => '/var/www/zsb-adv/frontend/web/index.php'
+    'REMOTE_PORT' => '22826'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'r=site%2Findex'
+    'REQUEST_URI' => '/index.php?r=site%2Findex'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1797578587.8339
+    'REQUEST_TIME' => 1797578587
+]
+2026-12-18 15:59:11 [127.0.0.1][-][-][error][yii\web\HttpException:404] yii\base\InvalidRouteException: Unable to resolve the request "nope/nope". in D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Module.php:556
+Stack trace:
+#0 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('nope/nope', Array)
+#1 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#2 D:\ser\htdocs\zsb-adv\frontend\web\index.php(18): yii\base\Application->run()
+#3 {main}
+
+Next yii\web\NotFoundHttpException: 页面未找到。 in D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\web\Application.php:117
+Stack trace:
+#0 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#1 D:\ser\htdocs\zsb-adv\frontend\web\index.php(18): yii\base\Application->run()
+#2 {main}
+2026-12-18 15:59:11 [127.0.0.1][-][-][info][application] $_GET = [
+    'r' => 'nope/nope'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'DOCUMENT_ROOT' => 'D:\\ser\\htdocs\\zsb-adv\\frontend\\web'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'REMOTE_PORT' => '32724'
+    'SERVER_SOFTWARE' => 'PHP/8.3.29 (Development Server)'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'SERVER_NAME' => '127.0.0.1'
+    'SERVER_PORT' => '8099'
+    'REQUEST_URI' => '/index.php?r=nope/nope'
+    'REQUEST_METHOD' => 'GET'
+    'SCRIPT_NAME' => '/index.php'
+    'SCRIPT_FILENAME' => 'D:\\ser\\htdocs\\zsb-adv\\frontend\\web\\index.php'
+    'PHP_SELF' => '/index.php'
+    'QUERY_STRING' => 'r=nope/nope'
+    'HTTP_HOST' => '127.0.0.1:8099'
+    'HTTP_CONNECTION' => 'close'
+    'REQUEST_TIME_FLOAT' => 1797580751.6349
+    'REQUEST_TIME' => 1797580751
+]
+2026-12-18 15:59:11 [127.0.0.1][-][-][error][yii\web\HttpException:404] yii\base\InvalidRouteException: Unable to resolve the request: site/signup in D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Controller.php:153
+Stack trace:
+#0 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('signup', Array)
+#1 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('site/signup', Array)
+#2 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#3 D:\ser\htdocs\zsb-adv\frontend\web\index.php(18): yii\base\Application->run()
+#4 {main}
+
+Next yii\web\NotFoundHttpException: 页面未找到。 in D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\web\Application.php:117
+Stack trace:
+#0 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#1 D:\ser\htdocs\zsb-adv\frontend\web\index.php(18): yii\base\Application->run()
+#2 {main}
+2026-12-18 15:59:11 [127.0.0.1][-][-][info][application] $_GET = [
+    'r' => 'site/signup'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'DOCUMENT_ROOT' => 'D:\\ser\\htdocs\\zsb-adv\\frontend\\web'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'REMOTE_PORT' => '32725'
+    'SERVER_SOFTWARE' => 'PHP/8.3.29 (Development Server)'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'SERVER_NAME' => '127.0.0.1'
+    'SERVER_PORT' => '8099'
+    'REQUEST_URI' => '/index.php?r=site/signup'
+    'REQUEST_METHOD' => 'GET'
+    'SCRIPT_NAME' => '/index.php'
+    'SCRIPT_FILENAME' => 'D:\\ser\\htdocs\\zsb-adv\\frontend\\web\\index.php'
+    'PHP_SELF' => '/index.php'
+    'QUERY_STRING' => 'r=site/signup'
+    'HTTP_HOST' => '127.0.0.1:8099'
+    'HTTP_CONNECTION' => 'close'
+    'REQUEST_TIME_FLOAT' => 1797580751.7203
+    'REQUEST_TIME' => 1797580751
+]

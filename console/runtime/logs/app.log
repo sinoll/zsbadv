@@ -1,0 +1,138 @@
+2026-12-18 07:58:53 [-][-][-][error][yii\base\ErrorException:8] yii\base\ErrorException: fwrite(): Write of 182 bytes failed with errno=22 Invalid argument in D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\helpers\BaseConsole.php:799
+Stack trace:
+#0 [internal function]: yii\base\ErrorHandler->handleError(8, 'fwrite(): Write...', 'D:\\ser\\htdocs\\z...', 799)
+#1 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\helpers\BaseConsole.php(799): fwrite(Resource id #2, '--silent-exit-o...')
+#2 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\console\Controller.php(326): yii\helpers\BaseConsole::stdout('--silent-exit-o...')
+#3 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\console\controllers\HelpController.php(462): yii\console\Controller->stdout('--silent-exit-o...')
+#4 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\console\controllers\HelpController.php(68): yii\console\controllers\HelpController->getSubCommandHelp(Object(console\controllers\UserController), 'create')
+#5 [internal function]: yii\console\controllers\HelpController->actionIndex('user/create')
+#6 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#7 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#8 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#9 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#10 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('help', Array)
+#11 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\console\Controller.php(184): yii\console\Application->runAction('help', Array)
+#12 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('create', Array)
+#13 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('user/create', Array)
+#14 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('user/create', Array)
+#15 D:\ser\htdocs\zsb-adv\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#16 D:\ser\htdocs\zsb-adv\yii(23): yii\base\Application->run()
+#17 {main}
+2026-12-18 07:58:53 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_SDK_HOME' => 'A:\\android-studio\\avd'
+    'APPDATA' => 'C:\\Users\\sinoll\\AppData\\Roaming'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_18336_LFYDUJYGIPRJPTAK'
+    'CLI_BRAND_CLI_BIN' => 'qoderclicn'
+    'CLI_BRAND_CLI_NAME' => 'Qoder CLI CN'
+    'CLI_BRAND_CLI_SLUG' => 'qoder-cli-cn'
+    'CLI_BRAND_ENV_PREFIX' => 'QODERCN_'
+    'CLI_BRAND_HOMEBREW_TOKEN' => 'qoderclicn'
+    'CLI_BRAND_NAME' => 'QoderCN'
+    'CLI_BRAND_NPM_PACKAGES' => '@qoder-ai/qodercli,@qodercn-ai/qoderclicn'
+    'COMMONPROGRAMFILES' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'DESKTOP-715MH34'
+    'COMSPEC' => 'C:\\Windows\\system32\\cmd.exe'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134359127314830977'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EXEPATH' => 'C:\\Program Files\\Git\\bin'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GIT_EDITOR' => 'true'
+    'GIT_PAGER' => 'cat'
+    'HOME' => 'C:\\Users\\sinoll'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\sinoll'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'A:\\android-studio\\jdks\\jdk21'
+    'LANG' => 'C.UTF-8'
+    'LC_ALL' => 'C.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\sinoll\\AppData\\Local'
+    'LOGONSERVER' => '\\\\DESKTOP-715MH34'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'MSYSTEM' => 'MINGW64'
+    'NO_PROXY' => 'localhost,.localhost,127.0.0.1,127.0.0.0/8,[::1],::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OLDPWD' => 'D:/ser/htdocs/zsb-adv'
+    'OLLAMA_FLASH_ATTENTION' => '1'
+    'OLLAMA_KV_CACHE_TYPE' => 'q8_0'
+    'OS' => 'Windows_NT'
+    'OneDrive' => 'C:\\Users\\sinoll\\OneDrive'
+    'PAGER' => 'cat'
+    'PATH' => 'C:\\Users\\sinoll\\.qoder-cn\\bin;C:\\Users\\sinoll\\.qoder-cn\\plugins\\cache\\qoderapp-bundler\\qoder-context\\1.0.102.7c750f24\\bin;C:\\Users\\sinoll\\.qoder-cn\\plugins\\cache\\qoderapp-bundler\\qoder-memory\\0.1.2\\bin;C:\\Users\\sinoll\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\sinoll\\bin;C:\\Users\\sinoll\\.qoder-cn\\bin;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs;C:\\Users\\sinoll\\AppData\\Roaming\\npm;C:\\Windows\\System32;C:\\Windows;A:\\android-studio-4.2.2\\jdk1.8\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32\\OpenSSH;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files (x86)\\NetSarang\\Xshell 8;C:\\Program Files\\dotnet;C:\\ProgramData\\ComposerSetup\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP;C:\\Program Files\\nodejs;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\GitHub CLI;D:\\ser\\php-8.3.29-ts-apache;A:\\android-studio\\jdks\\jdk21\\bin;C:\\Users\\sinoll\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Program Files (x86)\\Nmap;A:\\greenSoft\\ffmpeg\\bin;D:\\ser\\php-8.3.29-ts-composer;C:\\Users\\sinoll\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Users\\sinoll\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\sinoll\\AppData\\Local\\Programs\\Ollama;C:\\Users\\sinoll\\flutter\\bin;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'PLINK_PROTOCOL' => 'ssh'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD'
+    'PROCESSOR_LEVEL' => '25'
+    'PROCESSOR_REVISION' => '2102'
+    'PROGRAMFILES' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PWD' => 'D:/ser/htdocs/zsb-adv'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'QODERCLI_RUNTIME_PACKAGING' => 'worker_mjs'
+    'QODERCN_CLI' => '1'
+    'QODERCN_CLIENT_VERSION' => '0.5.14'
+    'QODERCN_CLI_MAX_SUBAGENT_SPAWN_DEPTH' => '1'
+    'QODERCN_CONFIG_DIR' => 'C:\\Users\\sinoll\\.qoder-cn'
+    'QODERCN_FEATURE_CODEBASE_BACKFLOW' => '0'
+    'QODERCN_FEATURE_WORKFLOWS_DISABLE' => '1'
+    'QODERCN_SESSION_TYPE' => 'app'
+    'QODER_AGENT_SDK_DAEMON' => '1'
+    'QODER_AGENT_SDK_ENTRYPOINT' => 'sdk-ts'
+    'QODER_AGENT_SDK_VERSION' => '1.0.60-alpha.66'
+    'QODER_CONFIG_DIR' => 'C:\\Users\\sinoll\\.qoder-cn'
+    'QODER_ENABLE_ENTERPRISE_ENDPOINTS' => '0'
+    'QODER_FEATURE_WORKFLOWS_DISABLE' => '1'
+    'QODER_MEMORY_HOST_PID' => '18336'
+    'QODER_PRODUCT_ID' => 'qoder-cn'
+    'QODER_SDK_AUTH_PAYLOAD_FILE' => 'C:\\Users\\sinoll\\AppData\\Local\\Temp\\qoder-sdk-auth-5R6LUW\\payload.json'
+    'QODER_SDK_CUSTOM_BASE_URL_BYOK' => '1'
+    'QODER_SEARCH_HOST_PID' => '18336'
+    'QODER_SECURITY_SCAN_RULES_FILE' => ''
+    'QODER_SECURITY_SCAN_SETTINGS_JSON' => '{\"l1StaticCheck\":false,\"l2LightweightScan\":false,\"l3DeepScan\":false,\"gitPushScanHook\":false}'
+    'QODER_SITES_ROOT' => 'C:\\Users\\sinoll\\.qoder-cn\\sites'
+    'QODER_WORKER_RUNTIME_ASSET_ROOT' => 'C:\\Users\\sinoll\\AppData\\Local\\Programs\\Qoder CN\\.qoder-versions\\0.5.14\\resources\\app.asar.unpacked\\node_modules\\@qoder-ai\\qoder-cn-agent-sdk\\dist\\_worker'
+    'SESSIONNAME' => 'Console'
+    'SHELL' => 'C:\\Program Files\\Git\\bin\\bash.exe'
+    'SHLVL' => '1'
+    'SYSTEMDRIVE' => 'C:'
+    'SYSTEMROOT' => 'C:\\Windows'
+    'TEMP' => 'C:\\Users\\sinoll\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\sinoll\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'DESKTOP-715MH34'
+    'USERDOMAIN_ROAMINGPROFILE' => 'DESKTOP-715MH34'
+    'USERNAME' => 'sinoll'
+    'USERPROFILE' => 'C:\\Users\\sinoll'
+    'WINDIR' => 'C:\\Windows'
+    '_' => 'D:/ser/php-8.3.29-ts-apache/php'
+    '__QODER_BASH_PATH_PREFIX' => 'C:\\Users\\sinoll\\.qoder-cn\\bin;C:\\Users\\sinoll\\.qoder-cn\\plugins\\cache\\qoderapp-bundler\\qoder-context\\1.0.102.7c750f24\\bin;C:\\Users\\sinoll\\.qoder-cn\\plugins\\cache\\qoderapp-bundler\\qoder-memory\\0.1.2\\bin'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1797580733.4503
+    'REQUEST_TIME' => 1797580733
+    'argv' => [
+        0 => 'yii'
+        1 => 'user/create'
+        2 => '--help'
+    ]
+    'argc' => 3
+]

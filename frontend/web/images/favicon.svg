@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="学生信息查询">
+    <defs>
+        <linearGradient id="zsbFavGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#40B3D8"/>
+            <stop offset="0.55" stop-color="#3a9cbd"/>
+            <stop offset="1" stop-color="#83C933"/>
+        </linearGradient>
+    </defs>
+    <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#zsbFavGrad)"/>
+    <rect x="12" y="14" width="28" height="24" rx="4" fill="#ffffff"/>
+    <rect x="16" y="19" width="8" height="8" rx="1.5" fill="#3a9cbd"/>
+    <rect x="27" y="19.5" width="9" height="3" rx="1.5" fill="#8ea9b5"/>
+    <rect x="27" y="25.5" width="6" height="3" rx="1.5" fill="#8ea9b5"/>
+    <rect x="16" y="31" width="14" height="3" rx="1.5" fill="#8ea9b5"/>
+    <circle cx="44" cy="42" r="10" fill="#ffffff"/>
+    <circle cx="44" cy="42" r="6.5" fill="none" stroke="#3a9cbd" stroke-width="3"/>
+    <path d="M49 47 L55 53" stroke="#3a9cbd" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
