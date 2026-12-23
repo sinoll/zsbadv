@@ -24,7 +24,7 @@
         toggle.textContent = theme === 'dark' ? '☀' : '🌙'
         toggle.setAttribute(
             'aria-label',
-            theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'
         )
     }
 

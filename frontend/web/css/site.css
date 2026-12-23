@@ -1,3 +1,85 @@
+:root,
+[data-bs-theme="light"] {
+    color-scheme: light;
+    --bs-body-bg: #f6f7f4;
+    --bs-body-color: #29352f;
+    --bs-secondary-color: #68756d;
+    --bs-tertiary-bg: #edf0eb;
+    --bs-border-color: #dce3dc;
+    --bs-primary: #4c6d59;
+    --bs-primary-rgb: 76, 109, 89;
+    --bs-primary-text-emphasis: #304b3a;
+    --bs-primary-bg-subtle: #e6eee8;
+    --bs-primary-border-subtle: #c6d7ca;
+    --bs-link-color: #42654f;
+    --bs-link-hover-color: #304b3a;
+    --bs-success: #52745c;
+    --bs-success-rgb: 82, 116, 92;
+    --bs-info: #607b7c;
+    --bs-info-rgb: 96, 123, 124;
+    --bs-warning: #9a7642;
+    --bs-warning-rgb: 154, 118, 66;
+}
+
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --bs-body-bg: #1d2722;
+    --bs-body-color: #e3e9e4;
+    --bs-secondary-color: #b0bcb3;
+    --bs-tertiary-bg: #26332c;
+    --bs-border-color: #3b4a40;
+    --bs-primary: #9ab9a1;
+    --bs-primary-rgb: 154, 185, 161;
+    --bs-primary-text-emphasis: #c6d9ca;
+    --bs-primary-bg-subtle: #2b3c30;
+    --bs-primary-border-subtle: #49624f;
+    --bs-link-color: #a7c7ad;
+    --bs-link-hover-color: #c5dcc9;
+    --bs-success: #9ab99f;
+    --bs-success-rgb: 154, 185, 159;
+    --bs-info: #a4c1c0;
+    --bs-info-rgb: 164, 193, 192;
+    --bs-warning: #d6bb8c;
+    --bs-warning-rgb: 214, 187, 140;
+}
+
+body {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #4c6d59;
+    --bs-btn-border-color: #4c6d59;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #3d5c49;
+    --bs-btn-hover-border-color: #3d5c49;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #354f3f;
+    --bs-btn-active-border-color: #354f3f;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #718977;
+    --bs-btn-disabled-border-color: #718977;
+    --bs-btn-focus-shadow-rgb: 76, 109, 89;
+}
+
+[data-bs-theme="dark"] .btn-primary {
+    --bs-btn-color: #1d2722;
+    --bs-btn-bg: #9ab9a1;
+    --bs-btn-border-color: #9ab9a1;
+    --bs-btn-hover-color: #1d2722;
+    --bs-btn-hover-bg: #b0c9b5;
+    --bs-btn-hover-border-color: #b0c9b5;
+    --bs-btn-active-color: #1d2722;
+    --bs-btn-active-bg: #c0d4c3;
+    --bs-btn-active-border-color: #c0d4c3;
+    --bs-btn-disabled-color: #1d2722;
+    --bs-btn-disabled-bg: #718b76;
+    --bs-btn-disabled-border-color: #718b76;
+    --bs-btn-focus-shadow-rgb: 154, 185, 161;
+}
+
 main > .container {
     padding: 70px 15px 20px;
     display: flex;
@@ -85,11 +167,12 @@ a.desc:after {
 
 /* Yii brand button */
 .btn-yii {
-    background: linear-gradient(135deg, #40B3D8, #3a9cbd);
+    background: linear-gradient(135deg, #587763, #405c4a);
     border: none;
     font-weight: 600;
     letter-spacing: .02em;
     transition: opacity .2s, transform .1s;
+    color: #fff;
 }
 
 .btn-yii:hover {
@@ -255,7 +338,7 @@ a.desc:after {
 }
 
 .login-brand-panel {
-    background: linear-gradient(135deg, #40B3D8 0%, #3a9cbd 40%, #83C933 100%);
+    background: linear-gradient(135deg, #405c4a 0%, #587763 100%);
     position: relative;
     min-height: 480px;
 }
@@ -265,17 +348,18 @@ a.desc:after {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 20% 80%, rgba(241, 138, 42, .25) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(131, 201, 51, .2) 0%, transparent 40%);
+        radial-gradient(circle at 15% 85%, rgba(227, 236, 224, .12) 0%, transparent 48%),
+        radial-gradient(circle at 85% 15%, rgba(227, 236, 224, .08) 0%, transparent 42%);
     pointer-events: none;
 }
 
 .login-btn {
-    background: linear-gradient(135deg, #40B3D8, #3a9cbd);
+    background: linear-gradient(135deg, #587763, #405c4a);
     border: none;
     font-weight: 600;
     letter-spacing: .02em;
     transition: opacity .2s, transform .1s;
+    color: #fff;
 }
 
 .login-btn:hover {
@@ -295,6 +379,10 @@ a.desc:after {
 
 [data-bs-theme="dark"] .login-mobile-logo {
     filter: invert(1);
+}
+
+.site-login-form {
+    margin: 2rem auto 0;
 }
 
 /* contact form textarea height */
@@ -367,7 +455,7 @@ a.desc:after {
 
 /* hero banner */
 .hero-banner {
-    background: linear-gradient(135deg, #83C933 0%, #3a9cbd 40%, #40B3D8 100%);
+    background: linear-gradient(135deg, #405c4a 0%, #587763 100%);
     position: relative;
 }
 
@@ -389,9 +477,8 @@ a.desc:after {
     inset: 0;
     border-radius: inherit;
     background:
-        radial-gradient(circle at 15% 85%, rgba(241, 138, 42, .3) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(131, 201, 51, .25) 0%, transparent 40%),
-        radial-gradient(ellipse at 50% 50%, rgba(64, 179, 216, .15) 0%, transparent 60%);
+        radial-gradient(circle at 15% 85%, rgba(227, 236, 224, .12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(227, 236, 224, .08) 0%, transparent 40%);
     pointer-events: none;
 }
 

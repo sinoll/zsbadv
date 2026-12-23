@@ -1,0 +1,9 @@
+tests\Functional\LoginCest.php:checkEmpty
+tests\Functional\LoginCest.php:checkWrongPassword
+tests\Functional\LoginCest.php:checkInactiveAccount
+tests\Functional\LoginCest.php:checkValidLogin
+tests\Functional\LoginCest.php:checkSuperAdminCanManageUsers
+tests\Functional\LoginCest.php:checkRegularUserCannotManageUsers
+tests\Functional\LoginCest.php:checkSuperAdminCanChangeUserStatus
+tests\Functional\LoginCest.php:checkManageUserCanOpenImport
+tests\Functional\LoginCest.php:checkOtherStatusesCannotOpenImport

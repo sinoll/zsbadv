@@ -34,6 +34,8 @@ class User extends ActiveRecord implements IdentityInterface
     public const STATUS_DELETED = 0;
     public const STATUS_INACTIVE = 9;
     public const STATUS_ACTIVE = 10;
+    public const STATUS_MANAGE = 15;    //普通管理员
+    public const STATUS_ADMIN  = 20;    //超级管理员
     /**
      * {@inheritdoc}
      */
@@ -59,7 +61,7 @@ class User extends ActiveRecord implements IdentityInterface
     {
         return [
             ['status', 'default', 'value' => self::STATUS_INACTIVE],
-            ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_DELETED]],
+            ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_DELETED, self::STATUS_MANAGE, self::STATUS_ADMIN]],
         ];
     }
 
@@ -68,7 +70,10 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public static function findIdentity($id): User|null
     {
-        return static::findOne(['id' => $id, 'status' => self::STATUS_ACTIVE]);
+        return static::findOne([
+            'id' => $id,
+            'status' => [self::STATUS_ACTIVE, self::STATUS_MANAGE, self::STATUS_ADMIN],
+        ]);
     }
 
     /**
@@ -87,7 +92,10 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public static function findByUsername(string $username): User|null
     {
-        return static::findOne(['username' => $username, 'status' => self::STATUS_ACTIVE]);
+        return static::findOne([
+            'username' => $username,
+            'status' => [self::STATUS_ACTIVE, self::STATUS_MANAGE, self::STATUS_ADMIN],
+        ]);
     }
 
     /**

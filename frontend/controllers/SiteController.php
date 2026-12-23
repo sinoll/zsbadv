@@ -9,10 +9,13 @@ use frontend\models\ContactForm;
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResendVerificationEmailForm;
 use frontend\models\ResetPasswordForm;
+use frontend\models\StudentHistorySearchForm;
 use frontend\models\VerifyEmailForm;
 use Yii;
 use yii\base\InvalidArgumentException;
 use yii\captcha\CaptchaAction;
+use yii\data\ActiveDataProvider;
+use yii\db\Query;
 use yii\filters\VerbFilter;
 use yii\mail\MailerInterface;
 use yii\web\BadRequestHttpException;
@@ -75,7 +78,82 @@ class SiteController extends Controller
      */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        $model = new StudentHistorySearchForm();
+        $dataProvider = null;
+        $students = [];
+        $selectedStudent = null;
+        $grade8Histories = [];
+        $grade9Histories = [];
+        $hasSearched = $model->load(Yii::$app->request->get()) && $model->validate();
+
+        if ($hasSearched) {
+            $dataProvider = $model->search();
+            $students = $dataProvider->getModels();
+            $selectedStudentId = Yii::$app->request->get('studentId');
+            if ($model->sfzh !== '' && $students !== []) {
+                $selectedStudent = $students[0];
+            } elseif (is_scalar($selectedStudentId) && ctype_digit((string) $selectedStudentId)) {
+                $selectedStudent = $model->findStudent((int) $selectedStudentId);
+            }
+
+            if ($selectedStudent !== null) {
+                $studentIds = [(int) $selectedStudent['id']];
+                $grade8Histories = $this->loadExamHistories(
+                    '{{%zk_xuekao}}',
+                    $studentIds,
+                    ['sw', 'dl', 'swsy', 'xxjs', 'bz'],
+                );
+                $grade9Histories = $this->loadExamHistories(
+                    '{{%zk}}',
+                    $studentIds,
+                    ['yw', 'sx', 'yy', 'wlcj', 'hxcj', 'ls', 'df', 'tyzf', 'zcj'],
+                );
+            }
+        }
+
+        return $this->render('index', [
+            'model' => $model,
+            'dataProvider' => $dataProvider,
+            'students' => $students,
+            'selectedStudent' => $selectedStudent,
+            'grade8Histories' => $grade8Histories,
+            'grade9Histories' => $grade9Histories,
+            'hasSearched' => $hasSearched,
+        ]);
+    }
+
+    /**
+     * @param int[] $studentIds
+     * @param string[] $fields
+     * @return array<int, array<int, array<string, mixed>>>
+     */
+    private function loadExamHistories(string $table, array $studentIds, array $fields): array
+    {
+        $select = [
+            'x.stu_id',
+            'x.bmYear',
+            'x.bmh',
+            'x.zkzh',
+            's.school_name',
+        ];
+        foreach ($fields as $field) {
+            $select[] = 'x.' . $field;
+        }
+
+        $rows = (new Query())
+            ->select($select)
+            ->from(['x' => $table])
+            ->leftJoin(['s' => '{{%school}}'], 's.school_code = x.school_code')
+            ->where(['in', 'x.stu_id', $studentIds])
+            ->orderBy(['x.bmYear' => SORT_DESC, 'x.id' => SORT_DESC])
+            ->all();
+
+        $histories = [];
+        foreach ($rows as $row) {
+            $histories[(int) $row['stu_id']][] = $row;
+        }
+
+        return $histories;
     }
 
     /**

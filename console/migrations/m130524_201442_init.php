@@ -40,7 +40,7 @@ class m130524_201442_init extends Migration
             'auth_key' => Yii::$app->security->generateRandomString(),
             'password_hash' => Yii::$app->security->generatePasswordHash('default'),
             'email' => 'default@zsb.net', 
-            'status' => 10,            
+            'status' => 20,            
             'created_at' => $now,
             'updated_at' => $now,
         ]);
@@ -50,7 +50,7 @@ class m130524_201442_init extends Migration
             'auth_key' => Yii::$app->security->generateRandomString(),
             'password_hash' => Yii::$app->security->generatePasswordHash('zk@01'),
             'email' => 'zk@zsb.net', 
-            'status' => 10,            
+            'status' => 15,            
             'created_at' => $now,
             'updated_at' => $now,
         ]);
@@ -59,7 +59,7 @@ class m130524_201442_init extends Migration
             'auth_key' => Yii::$app->security->generateRandomString(),
             'password_hash' => Yii::$app->security->generatePasswordHash('gk@01'),
             'email' => 'gk@zsb.net', 
-            'status' => 10,            
+            'status' => 15,            
             'created_at' => $now,
             'updated_at' => $now,
         ]);
@@ -68,7 +68,7 @@ class m130524_201442_init extends Migration
             'auth_key' => Yii::$app->security->generateRandomString(),
             'password_hash' => Yii::$app->security->generatePasswordHash('xk@01'),
             'email' => 'xk@zsb.net', 
-            'status' => 10,            
+            'status' => 15,            
             'created_at' => $now,
             'updated_at' => $now,
         ]);
@@ -77,7 +77,7 @@ class m130524_201442_init extends Migration
             'auth_key' => Yii::$app->security->generateRandomString(),
             'password_hash' => Yii::$app->security->generatePasswordHash('gl@01'),
             'email' => 'gl@zsb.net', 
-            'status' => 10,            
+            'status' => 15,            
             'created_at' => $now,
             'updated_at' => $now,
         ]);

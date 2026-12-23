@@ -22,4 +22,22 @@ return [
         'updated_at' => '1548675330',
         'verification_token' => '4ch0qbfhvWwkcuWqjN8SWRq72SOw1KYT_1548675330',
     ],
+    [
+        'username' => 'admin',
+        'auth_key' => 'adminTestAuthKey123456789012345',
+        'password_hash' => '$2y$13$nJ1WDlBaGcbCdbNC5.5l4.sgy.OMEKCqtDQOdQ2OWpgiKRWYyzzne',
+        'email' => 'admin@example.com',
+        'status' => '20',
+        'created_at' => '1548675330',
+        'updated_at' => '1548675330',
+    ],
+    [
+        'username' => 'import.manager',
+        'auth_key' => 'managerTestAuthKey123456789012',
+        'password_hash' => '$2y$13$nJ1WDlBaGcbCdbNC5.5l4.sgy.OMEKCqtDQOdQ2OWpgiKRWYyzzne',
+        'email' => 'import.manager@example.com',
+        'status' => '15',
+        'created_at' => '1548675330',
+        'updated_at' => '1548675330',
+    ],
 ];
