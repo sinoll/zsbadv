@@ -41,155 +41,145 @@ $grade9Fields = [
 ?>
 <div class="site-index">
 
-    <section class="card shadow-sm mb-4" aria-labelledby="student-search-heading">
-        <div class="card-body p-4">
-            <h1 class="h3 card-title mb-3" id="student-search-heading">学生信息查询</h1>
-            <p class="text-body-secondary">身份证号精确匹配；姓名支持模糊匹配。两项请选择一项填写。</p>
-            <?php $form = ActiveForm::begin([
-                'method' => 'get',
-                'action' => ['site/index'],
-                'options' => ['class' => 'row g-3 align-items-start'],
-            ]) ?>
-                <div class="col-md-5">
-                    <?= $form->field($model, 'sfzh')
-                        ->textInput([
-                            'placeholder' => '请输入完整身份证号',
-                            'autocomplete' => 'off',
-                            'maxlength' => 18,
-                            'aria-label' => '身份证号',
-                        ])
-                        ->label('身份证号') ?>
+    <div class="row g-4">
+        <aside class="col-12 col-lg-4" aria-label="学生查询与备选列表">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h1 class="h4 card-title mb-3" id="student-search-heading">学生信息查询</h1>
+                    <p class="text-body-secondary small">身份证号精确匹配；姓名支持模糊匹配。两项请选择一项填写。</p>
+                    <?php $form = ActiveForm::begin([
+                        'method' => 'get',
+                        'action' => ['site/index'],
+                        'options' => ['class' => 'row g-3'],
+                    ]) ?>
+                        <div class="col-12">
+                            <?= $form->field($model, 'sfzh')
+                                ->textInput([
+                                    'placeholder' => '请输入完整身份证号',
+                                    'autocomplete' => 'off',
+                                    'maxlength' => 18,
+                                    'aria-label' => '身份证号',
+                                ])
+                                ->label('身份证号') ?>
+                        </div>
+                        <div class="col-12">
+                            <?= $form->field($model, 'xm')
+                                ->textInput([
+                                    'placeholder' => '请输入姓名或姓名的一部分',
+                                    'autocomplete' => 'off',
+                                    'maxlength' => 20,
+                                    'aria-label' => '姓名',
+                                ])
+                                ->label('姓名') ?>
+                        </div>
+                        <div class="col-12">
+                            <?= Html::submitButton('查询', ['class' => 'btn btn-primary w-100']) ?>
+                        </div>
+                    <?php ActiveForm::end() ?>
                 </div>
-                <div class="col-md-5">
-                    <?= $form->field($model, 'xm')
-                        ->textInput([
-                            'placeholder' => '请输入姓名或姓名的一部分',
-                            'autocomplete' => 'off',
-                            'maxlength' => 20,
-                            'aria-label' => '姓名',
-                        ])
-                        ->label('姓名') ?>
+            </div>
+
+            <?php if ($hasSearched && $students !== []): ?>
+                <div class="card shadow-sm">
+                    <div class="card-header fw-bold">
+                        备选列表（<?= Html::encode((string) $dataProvider->getTotalCount()) ?>）
+                    </div>
+                    <div class="list-group list-group-flush" aria-label="学生备选列表">
+                        <?php foreach ($students as $student): ?>
+                            <?php
+                            $studentId = (int) $student['id'];
+                            $isSelected = $selectedStudent !== null
+                                && $studentId === (int) $selectedStudent['id'];
+                            $maskedSfzh = substr((string) $student['sfzh'], 0, 3)
+                                . '***********'
+                                . substr((string) $student['sfzh'], -4);
+                            ?>
+                            <?= Html::a(
+                                Html::encode((string) $student['xm']) . '<br><span class="small opacity-75">'
+                                    . Html::encode($maskedSfzh) . '</span>',
+                                ['site/index', 'StudentHistorySearchForm' => ['sfzh' => $model->sfzh, 'xm' => $model->xm], 'studentId' => $studentId],
+                                ['class' => 'list-group-item list-group-item-action' . ($isSelected ? ' active' : ''), 'encode' => false],
+                            ) ?>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
-                <div class="col-md-2">
-                    <?= Html::submitButton('查询', ['class' => 'btn btn-primary w-100']) ?>
-                </div>
-            <?php ActiveForm::end() ?>
-        </div>
-    </section>
+                <?= LinkPager::widget(['pagination' => $dataProvider->getPagination(), 'options' => ['class' => 'pagination pagination-sm mt-3 justify-content-center']]) ?>
+            <?php endif; ?>
+        </aside>
+
+        <section class="col-12 col-lg-8" aria-label="查询结果">
 
     <?php if ($hasSearched): ?>
         <?php if ($students === []): ?>
             <div class="alert alert-info" role="status">没有找到符合条件的学生。</div>
         <?php else: ?>
-            <p class="text-body-secondary">
-                找到 <?= Html::encode((string) $dataProvider->getTotalCount()) ?> 位学生。
-            </p>
-            <?php if ($model->xm !== ''): ?>
-                <div class="list-group mb-4" aria-label="姓名匹配结果">
-                    <?php foreach ($students as $student): ?>
-                        <?php
-                        $studentId = (int) $student['id'];
-                        $isSelected = $selectedStudent !== null
-                            && $studentId === (int) $selectedStudent['id'];
-                        $maskedSfzh = substr((string) $student['sfzh'], 0, 3)
-                            . '***********'
-                            . substr((string) $student['sfzh'], -4);
-                        ?>
-                        <?= Html::a(
-                            Html::encode((string) $student['xm']) . ' · ' . Html::encode($maskedSfzh),
-                            ['site/index', 'StudentHistorySearchForm' => ['xm' => $model->xm], 'studentId' => $studentId],
-                            ['class' => 'list-group-item list-group-item-action' . ($isSelected ? ' active' : '')],
-                        ) ?>
-                    <?php endforeach; ?>
-                </div>
-                <?= LinkPager::widget([
-                    'pagination' => $dataProvider->getPagination(),
-                ]) ?>
+            <?php if ($model->xm === '' && $model->sfzh === ''): ?>
+                <p class="text-body-secondary">请选择查询条件。</p>
             <?php endif; ?>
 
             <?php if ($selectedStudent !== null): ?>
                 <?php
                 $studentId = (int) $selectedStudent['id'];
-                $studentGrade8Histories = $grade8Histories[$studentId] ?? [];
-                $studentGrade9Histories = $grade9Histories[$studentId] ?? [];
+                $timeline = [];
+                foreach ($grade8Histories[$studentId] ?? [] as $history) {
+                    $timeline[] = ['stage' => '八年级学业考试', 'kind' => 'g8', 'history' => $history];
+                }
+                foreach ($grade9Histories[$studentId] ?? [] as $history) {
+                    $timeline[] = ['stage' => '九年级中考', 'kind' => 'g9', 'history' => $history];
+                }
+                usort($timeline, static function (array $a, array $b): int {
+                    $stageComparison = strcmp((string) $a['kind'], (string) $b['kind']);
+                    if ($stageComparison !== 0) {
+                        return $stageComparison;
+                    }
+                    $yearComparison = (int) $a['history']['bmYear'] <=> (int) $b['history']['bmYear'];
+                    return $yearComparison !== 0
+                        ? $yearComparison
+                        : strcmp((string) $a['history']['bmh'], (string) $b['history']['bmh']);
+                });
                 ?>
                 <article class="card shadow-sm mb-4">
-                    <div class="card-header bg-body-tertiary text-center fw-bold">
+                    <div class="card-header bg-body-tertiary">
                         <h2 class="h5 mb-1 fw-bold"><?= Html::encode((string) $selectedStudent['xm']) ?></h2>
-                        <div class="text-body-secondary small fw-bold">
-                            身份证号：<?= Html::encode((string) $selectedStudent['sfzh']) ?>
-                        </div>
+                        <div class="text-body-secondary small">身份证号：<?= Html::encode((string) $selectedStudent['sfzh']) ?></div>
                     </div>
-                    <div class="card-body">
-                        <h3 class="h5 fw-bold">初中考试经历</h3>
-
-                        <h4 class="h6 mt-3">八年级学业考试</h4>
-                        <?php if ($studentGrade8Histories === []): ?>
-                            <p class="text-body-secondary">暂无八年级学业考试记录。</p>
+                    <div class="card-body p-4">
+                        <?php if ($timeline === []): ?>
+                            <p class="text-body-secondary mb-0">暂无考试经历记录。</p>
                         <?php else: ?>
-                            <div class="table-responsive">
-                                <table class="table table-sm table-bordered align-middle">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">考试年份</th>
-                                            <th scope="col">学校</th>
-                                            <th scope="col">报名号</th>
-                                            <th scope="col">准考证号</th>
-                                            <?php foreach ($grade8Fields as $label): ?>
-                                                <th scope="col"><?= Html::encode($label) ?></th>
-                                            <?php endforeach; ?>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php foreach ($studentGrade8Histories as $history): ?>
-                                            <tr>
-                                                <td><?= Html::encode((string) $history['bmYear']) ?></td>
-                                                <td><?= Html::encode((string) ($history['school_name'] ?? '')) ?></td>
-                                                <td><?= Html::encode((string) $history['bmh']) ?></td>
-                                                <td><?= Html::encode((string) ($history['zkzh'] ?? '')) ?></td>
-                                                <?php foreach ($grade8Fields as $field => $label): ?>
+                            <h3 class="h6 text-body-secondary mb-3">初中考试时间线</h3>
+                            <div aria-label="初中考试时间线">
+                                <?php foreach ($timeline as $index => $item): ?>
+                                    <?php
+                                    $history = $item['history'];
+                                    $fields = $item['kind'] === 'g8' ? $grade8Fields : $grade9Fields;
+                                    ?>
+                                    <div class="position-relative ps-4 pb-4 <?= $index === count($timeline) - 1 ? '' : 'border-start border-2 border-primary-subtle' ?>">
+                                        <span class="position-absolute top-0 start-0 translate-middle rounded-circle bg-primary" style="width:.75rem;height:.75rem;"></span>
+                                        <div class="card card-body border-0 bg-body-tertiary">
+                                            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                                                <div>
+                                                    <div class="fw-bold"><?= Html::encode((string) $item['stage']) ?></div>
+                                                    <div class="small text-body-secondary mt-1">
+                                                        <?= Html::encode((string) ($history['school_name'] ?? '')) ?>
+                                                    </div>
+                                                </div>
+                                                <span class="badge text-bg-primary fs-6"><?= Html::encode((string) $history['bmYear']) ?>年</span>
+                                            </div>
+                                            <dl class="row mb-0 small">
+                                                <dt class="col-sm-3 col-4">报名号</dt>
+                                                <dd class="col-sm-3 col-8 mb-2"><?= Html::encode((string) $history['bmh']) ?></dd>
+                                                <dt class="col-sm-3 col-4">准考证号</dt>
+                                                <dd class="col-sm-3 col-8 mb-2"><?= Html::encode((string) ($history['zkzh'] ?? '—')) ?></dd>
+                                                <?php foreach ($fields as $field => $label): ?>
                                                     <?php $value = $history[$field] ?? null; ?>
-                                                    <td><?= Html::encode($value === null || $value === '' ? '—' : (string) $value) ?></td>
+                                                    <dt class="col-sm-3 col-4"><?= Html::encode($label) ?></dt>
+                                                    <dd class="col-sm-3 col-8 mb-2"><?= Html::encode($value === null || $value === '' ? '—' : (string) $value) ?></dd>
                                                 <?php endforeach; ?>
-                                            </tr>
-                                        <?php endforeach; ?>
-                                    </tbody>
-                                </table>
-                            </div>
-                        <?php endif; ?>
-
-                        <h4 class="h6 mt-4">九年级中考</h4>
-                        <?php if ($studentGrade9Histories === []): ?>
-                            <p class="text-body-secondary">暂无九年级中考记录。</p>
-                        <?php else: ?>
-                            <div class="table-responsive">
-                                <table class="table table-sm table-bordered align-middle">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">考试年份</th>
-                                            <th scope="col">学校</th>
-                                            <th scope="col">报名号</th>
-                                            <th scope="col">准考证号</th>
-                                            <?php foreach ($grade9Fields as $label): ?>
-                                                <th scope="col"><?= Html::encode($label) ?></th>
-                                            <?php endforeach; ?>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php foreach ($studentGrade9Histories as $history): ?>
-                                            <tr>
-                                                <td><?= Html::encode((string) $history['bmYear']) ?></td>
-                                                <td><?= Html::encode((string) ($history['school_name'] ?? '')) ?></td>
-                                                <td><?= Html::encode((string) $history['bmh']) ?></td>
-                                                <td><?= Html::encode((string) ($history['zkzh'] ?? '')) ?></td>
-                                                <?php foreach ($grade9Fields as $field => $label): ?>
-                                                    <?php $value = $history[$field] ?? null; ?>
-                                                    <td><?= Html::encode($value === null || $value === '' ? '—' : (string) $value) ?></td>
-                                                <?php endforeach; ?>
-                                            </tr>
-                                        <?php endforeach; ?>
-                                    </tbody>
-                                </table>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
                             </div>
                         <?php endif; ?>
                     </div>
@@ -205,5 +195,8 @@ $grade9Fields = [
             <?php endif; ?>
         <?php endif; ?>
     <?php endif; ?>
+
+        </section>
+    </div>
 
 </div>
