@@ -220,10 +220,12 @@ foreach ($sections as $section => $label) {
                         </div>
                     <?php elseif ($activeSection === 'grade9-scores' && $grade9ScoreForm !== null): ?>
                         <p class="text-body-secondary">
-                            上传包含 <code>zkzh</code>、<code>yw</code>、<code>sx</code>、<code>yy</code>、
+                            可上传 Excel 或 DBF 文件；成绩字段应包含 <code>yw</code>、<code>sx</code>、<code>yy</code>、
                             <code>wlcj</code>、<code>hxcj</code>、<code>ls</code>、<code>df</code>、
-                            <code>tyzf</code>、<code>zcj</code> 列的 Excel 文件。系统按准考证号和所选考试年份匹配九年级记录，
-                            并更新对应成绩。
+                            <code>tyzf</code>、<code>zcj</code>。
+                            DBF 可使用 <code>sfzh/shzh</code>、<code>bmh/bmxh</code> 或 <code>zkzh</code> 匹配；物理、化学、道法、体育成绩兼容 <code>wlcj/wl</code>、<code>hxcj/hx</code>、<code>df/ddfz</code>、<code>tyzf/ty</code> 字段；
+                            若文件包含 <code>bmYear/bmyear</code> 字段则优先使用文件年份，否则使用页面选择的考试年份。
+                            匹配顺序依次为身份证号、报名号、准考证号，匹配成功后更新成绩字段。
                         </p>
                         <?php $grade9ScoreUploadForm = ActiveForm::begin([
                             'id' => 'grade9-score-import-form',
@@ -236,7 +238,10 @@ foreach ($sections as $section => $label) {
                         )->label('考试年份') ?>
                         <?= $grade9ScoreUploadForm->field($grade9ScoreForm, 'excelFile')->fileInput([
                             'accept' => '.xlsx',
-                        ])->label('Excel 文件') ?>
+                        ])->label('Excel 文件（兼容旧格式）') ?>
+                        <?= $grade9ScoreUploadForm->field($grade9ScoreForm, 'dbfFile')->fileInput([
+                            'accept' => '.dbf',
+                        ])->label('DBF 文件') ?>
                         <?= Html::submitButton('开始导入', ['class' => 'btn btn-primary']) ?>
                         <?php ActiveForm::end(); ?>
                     <?php else: ?>

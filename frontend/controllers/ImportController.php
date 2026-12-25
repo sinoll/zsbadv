@@ -195,6 +195,7 @@ class ImportController extends Controller
                 ? ($scoreData['bmYear'] ?? null)
                 : null;
             $grade9ScoreForm->excelFile = UploadedFile::getInstance($grade9ScoreForm, 'excelFile');
+            $grade9ScoreForm->dbfFile = UploadedFile::getInstance($grade9ScoreForm, 'dbfFile');
             $result = $grade9ScoreForm->import();
             if ($result !== null) {
                 Yii::$app->session->setFlash(
