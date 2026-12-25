@@ -67,6 +67,7 @@ foreach ($sections as $section => $label) {
                         && $form !== null
                         && $examVenueForm !== null
                     ): ?>
+                        <h3 class="h6 mb-2">报名库导入</h3>
                         <p class="text-body-secondary">
                             上传包含 <code>sfzh</code>、<code>xm</code>、<code>bmh</code>、
                             <code>byxxdm</code> 字段的 DBF 文件，并选择报名年份；
@@ -98,11 +99,10 @@ foreach ($sections as $section => $label) {
                         <div class="border rounded p-3">
                             <h3 class="h6 mb-2">考场库导入</h3>
                             <p class="text-body-secondary">
-                                上传包含 <code>bmh</code>、<code>zkzh</code>、
-                                <?= $activeSection === 'grade8-registration' ? '<code>bkkm</code>、' : '' ?>
-                                <code>sfzh</code>、<code>xm</code>、<code>byxxdm</code> 字段的 DBF 文件；
-                                系统按报名号和所选报名年份匹配 <?= $activeSection === 'grade8-registration' ? '学考' : '中考' ?> 报名数据并更新准考证号；
-                                未匹配到报名号时，将按身份证号复用或新建学生，并新增报名记录。
+                                上传包含 <code>bmh</code>、<code>zkzh</code><?= $activeSection === 'grade8-registration' ? '、<code>bkkm</code>' : '' ?> 字段的 DBF 文件；
+                                系统优先按报名号和所选报名年份匹配 <?= $activeSection === 'grade8-registration' ? '学考' : '中考' ?> 报名数据并导入准考证号。
+                                若文件包含 <code>sfzh/shzh</code>、<code>xm</code> 和 <code>byxxdm</code> 字段，未匹配到报名号时可按身份证号复用或新建学生并新增报名记录；
+                                若文件中没有身份证号字段，则仅根据报名号和报名年份匹配已有记录，不新增报名记录。
                             </p>
                             <?php $examVenueUploadForm = ActiveForm::begin([
                                 'id' => $gradePrefix . '-exam-venue-import-form',
@@ -121,10 +121,11 @@ foreach ($sections as $section => $label) {
                         </div>
                     <?php elseif ($activeSection === 'grade8-scores'): ?>
                         <p class="text-body-secondary">
-                            生物成绩文件至少包含 <code>bmh</code>、<code>zkzh</code>、<code>sw</code> 字段；
-                            系统按 <code>bmh</code> 和 <code>zkzh</code> 匹配记录并写入 <code>sw</code>；
-                            可选的 <code>bz</code> 内容会追加到本地备注，不会覆盖原备注。
-                            生物实验成绩文件至少包含 <code>bmh</code>、<code>zkzh</code>、<code>swsy</code> 字段；
+                            生物成绩文件至少包含 <code>sw/swcj</code> 字段；
+                            地理成绩文件至少包含 <code>dl/dlcj</code> 字段；
+                            系统优先按 <code>sfzh/shzh</code> 匹配学生，再按所选考试年份的 <code>bmYear</code> 和 <code>bmh/bmxh</code> 匹配记录；未提供身份证号和报名号时，则按 <code>zkzh</code> 与 <code>bmYear</code> 同时匹配记录并写入成绩；
+                            如 DBF 包含 <code>zkzh</code>，且本地记录的准考证号为空，将同步补充准考证号；可选的 <code>bz</code> 内容会追加到本地备注，不会覆盖原备注。
+                            生物实验成绩文件至少包含 <code>swsy</code> 字段；
                             信息技术成绩使用 Excel 文件，包含 <code>证件号</code>、<code>考生姓名</code>、
                             <code>成绩</code>、<code>省级成绩</code> 列；成绩为 <code>-1</code> 且省级成绩为“缺考”时，
                             将 <code>xxjs</code> 记为 0 并追加“信息技术缺考”备注。

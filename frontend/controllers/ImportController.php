@@ -48,9 +48,9 @@ class ImportController extends Controller
     public function actionZhongkao(string $section = 'grade8-registration'): string|Response
     {
         $sections = [
-            'grade8-registration' => '八年级基础数据导入',
+            'grade8-registration' => '八年级报名库导入',
             'grade8-scores' => '八年级成绩导入',
-            'grade9-registration' => '九年级基础数据导入',
+            'grade9-registration' => '九年级报名库导入',
             'grade9-scores' => '九年级成绩导入',
         ];
         if (!isset($sections[$section])) {

@@ -11,7 +11,7 @@ class Grade9ExamVenueImportForm extends ExamVenueImportForm
      */
     protected function requiredDbfColumns(): array
     {
-        return ['bmh', 'zkzh', 'sfzh', 'xm', 'byxxdm'];
+        return ['bmh', 'zkzh'];
     }
 
     protected function registrationTable(): string

@@ -95,9 +95,9 @@ final class LoginCest
         $I->seeLink('高考数据');
 
         $I->amOnRoute('import/zhongkao');
-        $I->see('八年级基础数据导入');
+        $I->see('八年级报名库导入');
         $I->see('八年级成绩导入');
-        $I->see('九年级基础数据导入');
+        $I->see('九年级报名库导入');
         $I->see('九年级成绩导入');
         $I->see('byxxdm');
         $I->see('school_code');
@@ -112,7 +112,7 @@ final class LoginCest
         $I->seeElement('select[name="ExamVenueImportForm[bmYear]"] option[value="2019"]');
         $I->seeElement('select[name="ExamVenueImportForm[bmYear]"] option[value="2026"]');
         $I->seeElement('#grade8-exam-venue-import-form button[type="submit"]');
-        $I->click('九年级基础数据导入');
+        $I->click('九年级报名库导入');
         $I->seeElement('#grade9-registration-import-form input[type="file"][name="Grade9RegistrationImportForm[dbfFile]"]');
         $I->seeElement('select[name="Grade9RegistrationImportForm[bmYear]"]');
         $I->seeElement('#grade9-exam-venue-import-form input[type="file"][accept=".dbf"]');

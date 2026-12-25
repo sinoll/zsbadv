@@ -52,13 +52,20 @@ class Grade8RegistrationImportForm extends Model
 
         $columns = [];
         foreach (array_keys($table->getColumns()) as $column) {
-            $columns[strtolower($column)] = $column;
+            $columns[strtolower(trim($column))] = $column;
+        }
+        if (!isset($columns['bmh']) && isset($columns['bmxh'])) {
+            $columns['bmh'] = $columns['bmxh'];
         }
 
         $requiredColumns = ['sfzh', 'xm', 'bmh', 'byxxdm'];
         $missingColumns = array_diff($requiredColumns, array_keys($columns));
         if ($missingColumns !== []) {
             $table->close();
+            $missingColumns = array_map(
+                static fn(string $column): string => $column === 'bmh' ? 'bmh/bmxh' : $column,
+                $missingColumns,
+            );
             $this->addError(
                 'dbfFile',
                 'DBF 文件缺少必需字段：' . implode('、', $missingColumns) . '。',
@@ -164,7 +171,26 @@ class Grade8RegistrationImportForm extends Model
             'school_code' => 'byxxdm',
         ];
         foreach ($columnMap as $name => $sourceColumn) {
-            $value = $record->get($columns[$sourceColumn]);
+            $sourceColumns = [$columns[$sourceColumn]];
+            if (
+                $name === 'bmh'
+                && isset($columns['bmxh'])
+                && $columns['bmxh'] !== $columns[$sourceColumn]
+            ) {
+                $sourceColumns[] = $columns['bmxh'];
+            }
+
+            $value = null;
+            foreach ($sourceColumns as $candidateColumn) {
+                $candidate = $record->get($candidateColumn);
+                if (
+                    (is_string($candidate) || is_int($candidate) || is_float($candidate))
+                    && trim((string) $candidate) !== ''
+                ) {
+                    $value = $candidate;
+                    break;
+                }
+            }
             if (!is_string($value) && !is_int($value) && !is_float($value)) {
                 return null;
             }

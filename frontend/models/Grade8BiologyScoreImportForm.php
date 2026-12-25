@@ -53,10 +53,30 @@ class Grade8BiologyScoreImportForm extends Model
             $columns[strtolower($column)] = $column;
         }
 
+        if (!isset($columns['bmh']) && isset($columns['bmxh'])) {
+            $columns['bmh'] = $columns['bmxh'];
+        }
+        if (!isset($columns['sfzh']) && isset($columns['shzh'])) {
+            $columns['sfzh'] = $columns['shzh'];
+        }
+
         $scoreField = $this->scoreField();
-        $missingColumns = array_diff(['bmh', 'zkzh', $scoreField], array_keys($columns));
-        if ($missingColumns !== []) {
+        $scoreColumn = $this->resolveScoreColumn($columns);
+        if ($scoreColumn !== null) {
+            $columns[$scoreField] = $scoreColumn;
+        }
+
+        $missingScore = !isset($columns[$scoreField]);
+        $hasIdentifier = isset($columns['sfzh']) || isset($columns['bmh']) || isset($columns['zkzh']);
+        if ($missingScore || !$hasIdentifier) {
             $table->close();
+            $missingColumns = [];
+            if ($missingScore) {
+                $missingColumns[] = $scoreField;
+            }
+            if (!$hasIdentifier) {
+                $missingColumns[] = 'sfzh/bmh/zkzh';
+            }
             $this->addError(
                 'dbfFile',
                 'DBF 文件缺少必需字段：' . implode('、', $missingColumns) . '。',
@@ -83,20 +103,65 @@ class Grade8BiologyScoreImportForm extends Model
                     return null;
                 }
 
-                $registrationRows = (new Query())
-                    ->select(['id', 'bz'])
-                    ->from('{{%zk_xuekao}}')
-                    ->where([
-                        'zkzh' => $row['zkzh'],
-                        'bmYear' => (int) $this->bmYear,
-                    ])
-                    ->all();
+                $registrationRows = [];
+
+                if ($row['sfzh'] !== '') {
+                    $studentId = (new Query())
+                        ->select('id')
+                        ->from('{{%student}}')
+                        ->where(['sfzh' => $row['sfzh']])
+                        ->scalar();
+
+                    if ($studentId !== false) {
+                        $registrationRows = (new Query())
+                            ->select(['id', 'zkzh', 'bz'])
+                            ->from('{{%zk_xuekao}}')
+                            ->where([
+                                'stu_id' => $studentId,
+                                'bmYear' => (int) $this->bmYear,
+                            ])
+                            ->all();
+                    }
+                }
+
+                if ($registrationRows === [] && $row['bmh'] !== '') {
+                    $registrationRows = (new Query())
+                        ->select(['id', 'zkzh', 'bz'])
+                        ->from('{{%zk_xuekao}}')
+                        ->where([
+                            'bmh' => $row['bmh'],
+                            'bmYear' => (int) $this->bmYear,
+                        ])
+                        ->all();
+                }
+
+                if (
+                    $registrationRows === []
+                    && $row['sfzh'] === ''
+                    && $row['bmh'] === ''
+                    && $row['zkzh'] !== ''
+                ) {
+                    $registrationRows = (new Query())
+                        ->select(['id', 'zkzh', 'bz'])
+                        ->from('{{%zk_xuekao}}')
+                        ->where([
+                            'zkzh' => $row['zkzh'],
+                            'bmYear' => (int) $this->bmYear,
+                        ])
+                        ->all();
+                }
 
                 if ($registrationRows === []) {
                     $unmatched++;
                 } else {
                     foreach ($registrationRows as $registrationRow) {
                         $attributes = [$scoreField => $row[$scoreField]];
+                        if (
+                            $row['zkzh'] !== ''
+                            && trim((string) ($registrationRow['zkzh'] ?? '')) === ''
+                        ) {
+                            $attributes['zkzh'] = $row['zkzh'];
+                        }
                         if ($row['bz'] !== '') {
                             $existingNote = (string) ($registrationRow['bz'] ?? '');
                             $scoreNote = $this->scoreLabel() . $row['bz'];
@@ -161,13 +226,22 @@ class Grade8BiologyScoreImportForm extends Model
      */
     private function readRow(RecordInterface $record, array $columns): array|null
     {
-        $row = [];
-        foreach (['bmh', 'zkzh'] as $name) {
-            $value = $this->readString($record, $columns[$name]);
-            if ($value === null || $value === '' || mb_strlen($value) > 12) {
+        $row = ['bmh' => '', 'sfzh' => '', 'zkzh' => ''];
+
+        if (isset($columns['bmh'])) {
+            $bmh = $this->readString($record, $columns['bmh'], true);
+            if ($bmh === null || mb_strlen($bmh) > 12) {
                 return null;
             }
-            $row[$name] = $value;
+            $row['bmh'] = $bmh;
+        }
+
+        if (isset($columns['sfzh'])) {
+            $sfzh = $this->readString($record, $columns['sfzh'], true);
+            if ($sfzh === null || mb_strlen($sfzh) > 18) {
+                return null;
+            }
+            $row['sfzh'] = $sfzh;
         }
 
         $scoreField = $this->scoreField();
@@ -180,6 +254,14 @@ class Grade8BiologyScoreImportForm extends Model
             return null;
         }
         $row[$scoreField] = $score;
+
+        if (isset($columns['zkzh'])) {
+            $zkzh = $this->readString($record, $columns['zkzh'], true);
+            if ($zkzh === null || mb_strlen($zkzh) > 12) {
+                return null;
+            }
+            $row['zkzh'] = $zkzh;
+        }
 
         $row['bz'] = '';
         if (isset($columns['bz'])) {
@@ -201,6 +283,31 @@ class Grade8BiologyScoreImportForm extends Model
     protected function scoreLabel(): string
     {
         return '生物';
+    }
+
+    /**
+     * @param array<string, string> $columns
+     */
+    private function resolveScoreColumn(array $columns): string|null
+    {
+        $scoreField = $this->scoreField();
+        if (isset($columns[$scoreField])) {
+            return $columns[$scoreField];
+        }
+
+        $aliases = match ($scoreField) {
+            'sw' => ['swcj'],
+            'dl' => ['dlcj'],
+            'swsy' => ['swsycj'],
+            default => [],
+        };
+        foreach ($aliases as $alias) {
+            if (isset($columns[$alias])) {
+                return $columns[$alias];
+            }
+        }
+
+        return null;
     }
 
     private function readString(RecordInterface $record, string $column, bool $allowEmpty = false): string|null

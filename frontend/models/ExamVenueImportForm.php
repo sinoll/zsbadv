@@ -50,12 +50,22 @@ class ExamVenueImportForm extends Model
 
         $columns = [];
         foreach (array_keys($table->getColumns()) as $column) {
-            $columns[strtolower($column)] = $column;
+            $columns[strtolower(trim($column))] = $column;
+        }
+        if (!isset($columns['bmh']) && isset($columns['bmxh'])) {
+            $columns['bmh'] = $columns['bmxh'];
+        }
+        if (!isset($columns['sfzh']) && isset($columns['shzh'])) {
+            $columns['sfzh'] = $columns['shzh'];
         }
 
         $missingColumns = array_diff($this->requiredDbfColumns(), array_keys($columns));
         if ($missingColumns !== []) {
             $table->close();
+            $missingColumns = array_map(
+                static fn(string $column): string => $column === 'bmh' ? 'bmh/bmxh' : $column,
+                $missingColumns,
+            );
             $this->addError(
                 'dbfFile',
                 'DBF 文件缺少必需字段：' . implode('、', $missingColumns) . '。',
@@ -83,6 +93,8 @@ class ExamVenueImportForm extends Model
                     return null;
                 }
 
+                $identityMode = isset($row['sfzh'], $row['xm'], $row['school_code']);
+
                 $matchingId = (new Query())
                     ->select('id')
                     ->from($this->registrationTable())
@@ -102,7 +114,7 @@ class ExamVenueImportForm extends Model
                         ],
                     )->execute();
                     $matched++;
-                } else {
+                } elseif ($identityMode) {
                     $studentId = (new Query())
                         ->select('id')
                         ->from('{{%student}}')
@@ -169,7 +181,7 @@ class ExamVenueImportForm extends Model
      */
     protected function requiredDbfColumns(): array
     {
-        return ['bmh', 'zkzh', 'bkkm', 'sfzh', 'xm', 'byxxdm'];
+        return ['bmh', 'zkzh'];
     }
 
     /**
@@ -203,7 +215,7 @@ class ExamVenueImportForm extends Model
 
     /**
      * @param array<string, string> $columns
-     * @return array{bmh: string, zkzh: string, bkkm: string, sfzh: string, xm: string, school_code: string}|null
+     * @return array{bmh: string, zkzh: string, bkkm: string, sfzh?: string, xm?: string, school_code?: string}|null
      */
     private function readRow(RecordInterface $record, array $columns): array|null
     {
@@ -211,10 +223,14 @@ class ExamVenueImportForm extends Model
         $columnMap = [
             'bmh' => 'bmh',
             'zkzh' => 'zkzh',
-            'sfzh' => 'sfzh',
-            'xm' => 'xm',
-            'school_code' => 'byxxdm',
         ];
+        $identityMode = isset($columns['sfzh'], $columns['xm'], $columns['byxxdm']);
+        if ($identityMode) {
+            $columnMap['sfzh'] = 'sfzh';
+            $columnMap['xm'] = 'xm';
+            $columnMap['school_code'] = 'byxxdm';
+        }
+
         $maxLengths = [
             'bmh' => 12,
             'zkzh' => 12,
@@ -224,7 +240,26 @@ class ExamVenueImportForm extends Model
             'school_code' => 6,
         ];
         foreach ($columnMap as $name => $columnName) {
-            $value = $record->get($columns[$columnName]);
+            $sourceColumns = [$columns[$columnName]];
+            if (
+                $name === 'bmh'
+                && isset($columns['bmxh'])
+                && $columns['bmxh'] !== $columns[$columnName]
+            ) {
+                $sourceColumns[] = $columns['bmxh'];
+            }
+
+            $value = null;
+            foreach ($sourceColumns as $candidateColumn) {
+                $candidate = $record->get($candidateColumn);
+                if (
+                    (is_string($candidate) || is_int($candidate) || is_float($candidate))
+                    && trim((string) $candidate) !== ''
+                ) {
+                    $value = $candidate;
+                    break;
+                }
+            }
             if (!is_string($value) && !is_int($value) && !is_float($value)) {
                 return null;
             }
