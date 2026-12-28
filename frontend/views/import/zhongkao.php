@@ -225,7 +225,7 @@ foreach ($sections as $section => $label) {
                             <code>tyzf</code>、<code>zcj</code>。
                             DBF 可使用 <code>sfzh/shzh</code>、<code>bmh/bmxh</code> 或 <code>zkzh</code> 匹配；物理、化学、道法、体育成绩兼容 <code>wlcj/wl</code>、<code>hxcj/hx</code>、<code>df/ddfz</code>、<code>tyzf/ty</code> 字段；
                             若文件包含 <code>bmYear/bmyear</code> 字段则优先使用文件年份，否则使用页面选择的考试年份。
-                            匹配顺序依次为身份证号、报名号、准考证号，匹配成功后更新成绩字段。
+                            匹配顺序依次为身份证号、报名号、准考证号，匹配成功后更新成绩字段；如果本地准考证号为空且文件中提供了 <code>zkzh</code>，则同步补充准考证号。
                         </p>
                         <?php $grade9ScoreUploadForm = ActiveForm::begin([
                             'id' => 'grade9-score-import-form',

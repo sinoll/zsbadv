@@ -83,17 +83,40 @@ class Grade9ScoreImportForm extends Model
             }
 
             $headers = array_map(
-                static fn (mixed $header): string => is_scalar($header) ? trim((string) $header) : '',
+                static fn (mixed $header): string => is_scalar($header)
+                    ? strtolower(trim((string) $header))
+                    : '',
                 $rows[0],
             );
             $columnIndexes = array_flip($headers);
-            $requiredColumns = array_merge(['zkzh'], self::SCORE_FIELDS);
+            foreach ([
+                'bmh' => 'bmxh',
+                'sfzh' => 'shzh',
+                'wlcj' => 'wl',
+                'hxcj' => 'hx',
+                'df' => 'ddfz',
+                'tyzf' => 'ty',
+            ] as $standard => $alias) {
+                if (!array_key_exists($standard, $columnIndexes) && array_key_exists($alias, $columnIndexes)) {
+                    $columnIndexes[$standard] = $columnIndexes[$alias];
+                }
+            }
+
+            $requiredColumns = self::SCORE_FIELDS;
             $missingColumns = array_diff($requiredColumns, array_keys($columnIndexes));
             if ($missingColumns !== []) {
                 $this->addError(
                     'excelFile',
-                    'Excel 文件缺少必需列：' . implode('、', $missingColumns) . '。',
+                    'Excel 文件缺少成绩列：' . implode('、', $missingColumns) . '。',
                 );
+                return null;
+            }
+
+            $hasIdentifier = array_key_exists('sfzh', $columnIndexes)
+                || array_key_exists('bmh', $columnIndexes)
+                || array_key_exists('zkzh', $columnIndexes);
+            if (!$hasIdentifier) {
+                $this->addError('excelFile', 'Excel 文件缺少匹配列：sfzh/shzh、bmh/bmxh 或 zkzh。');
                 return null;
             }
 
@@ -118,24 +141,18 @@ class Grade9ScoreImportForm extends Model
                     return null;
                 }
 
-                $registrationIds = (new Query())
-                    ->select('id')
-                    ->from('{{%zk}}')
-                    ->where([
-                        'zkzh' => $row['zkzh'],
-                        'bmYear' => (int) $this->bmYear,
-                    ])
-                    ->column();
+                $registrationIds = $this->findGrade9RegistrationIds(
+                    $row['sfzh'],
+                    $row['bmh'],
+                    $row['zkzh'],
+                    $row['bmYear'],
+                );
 
                 if ($registrationIds === []) {
                     $unmatched++;
                 } else {
                     foreach ($registrationIds as $registrationId) {
-                        Yii::$app->db->createCommand()->update(
-                            '{{%zk}}',
-                            $row['scores'],
-                            ['id' => $registrationId],
-                        )->execute();
+                        $this->updateGrade9Registration($registrationId, $row['scores'], $row['zkzh']);
                     }
                     $matched++;
                 }
@@ -251,11 +268,7 @@ class Grade9ScoreImportForm extends Model
                     $unmatched++;
                 } else {
                     foreach ($registrationIds as $registrationId) {
-                        Yii::$app->db->createCommand()->update(
-                            '{{%zk}}',
-                            $row['scores'],
-                            ['id' => $registrationId],
-                        )->execute();
+                        $this->updateGrade9Registration($registrationId, $row['scores'], $row['zkzh']);
                     }
                     $matched++;
                 }
@@ -341,6 +354,30 @@ class Grade9ScoreImportForm extends Model
     }
 
     /**
+     * @param array<string, string> $scores
+     */
+    private function updateGrade9Registration(int $registrationId, array $scores, string $uploadedZkzh): void
+    {
+        $attributes = $scores;
+        if ($uploadedZkzh !== '') {
+            $localZkzh = (new Query())
+                ->select('zkzh')
+                ->from('{{%zk}}')
+                ->where(['id' => $registrationId])
+                ->scalar();
+            if ($localZkzh === null || trim((string) $localZkzh) === '') {
+                $attributes['zkzh'] = $uploadedZkzh;
+            }
+        }
+
+        Yii::$app->db->createCommand()->update(
+            '{{%zk}}',
+            $attributes,
+            ['id' => $registrationId],
+        )->execute();
+    }
+
+    /**
      * @return list<int>
      */
     private function findGrade9RegistrationIds(string $sfzh, string $bmh, string $zkzh, int $bmYear): array
@@ -414,13 +451,35 @@ class Grade9ScoreImportForm extends Model
     /**
      * @param list<mixed> $values
      * @param array<string, int> $columnIndexes
-     * @return array{zkzh: string, scores: array<string, string>}|null
+     * @return array{sfzh: string, bmh: string, zkzh: string, bmYear: int, scores: array<string, string>}|null
      */
     private function readRow(array $values, array $columnIndexes): array|null
     {
-        $zkzh = $this->cellString($values[$columnIndexes['zkzh']] ?? null);
-        if ($zkzh === null || $zkzh === '' || mb_strlen($zkzh) > 12) {
+        $sfzh = array_key_exists('sfzh', $columnIndexes)
+            ? ($this->cellString($values[$columnIndexes['sfzh']] ?? null) ?? '')
+            : '';
+        $bmh = array_key_exists('bmh', $columnIndexes)
+            ? ($this->cellString($values[$columnIndexes['bmh']] ?? null) ?? '')
+            : '';
+        $zkzh = array_key_exists('zkzh', $columnIndexes)
+            ? ($this->cellString($values[$columnIndexes['zkzh']] ?? null) ?? '')
+            : '';
+
+        if (
+            mb_strlen($sfzh) > 18
+            || mb_strlen($bmh) > 12
+            || mb_strlen($zkzh) > 12
+            || ($sfzh === '' && $bmh === '' && $zkzh === '')
+        ) {
             return null;
+        }
+
+        $bmYear = (int) $this->bmYear;
+        if (array_key_exists('bmyear', $columnIndexes)) {
+            $yearValue = $this->cellString($values[$columnIndexes['bmyear']] ?? null);
+            if ($yearValue !== null && ctype_digit($yearValue)) {
+                $bmYear = (int) $yearValue;
+            }
         }
 
         $scores = [];
@@ -437,7 +496,17 @@ class Grade9ScoreImportForm extends Model
             $scores[$field] = $score;
         }
 
-        return ['zkzh' => $zkzh, 'scores' => $scores];
+        if ($bmYear < 2019 || $bmYear > 2026) {
+            return null;
+        }
+
+        return [
+            'sfzh' => $sfzh,
+            'bmh' => $bmh,
+            'zkzh' => $zkzh,
+            'bmYear' => $bmYear,
+            'scores' => $scores,
+        ];
     }
 
     /**
